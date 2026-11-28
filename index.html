@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний стол за 30 минут — Праздник без хлопот</title>
+    <!-- Подключение Google Fonts: Playfair Display для заголовков и Inter для интерфейса -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0F281E',
+                        emeraldLight: '#173A2C',
+                        champagne: '#D4AF37',
+                        champagneLight: '#E8CC6B',
+                        warmWhite: '#FAF8F5',
+                        rubyAccent: '#9B111E',
+                        rubyHover: '#7D0D18',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Кастомные стили для плавности и премиального вида */
+        body {
+            background-color: #0F281E;
+            color: #FAF8F5;
+            overflow-x: hidden;
+        }
+
+        /* Тонкий золотистый скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F281E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234E3C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Декоративное свечение на фоне */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(15, 40, 30, 0) 70%);
+        }
+
+        /* Анимация появления карточек */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-card {
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Кастомный чекбокс */
+        .custom-checkbox:checked + span {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+
+        /* Скрытие полосы прокрутки для табов на мобильных */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-emeraldDeep">
+
+    <!-- Уведомление (Toast) вместо alert() -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-warmWhite text-emeraldDeep border-l-4 border-champagne px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+            <span id="toast-icon" class="text-xl">✨</span>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Навигационная панель -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep/90 backdrop-blur-md border-b border-champagne/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="text-2xl transition-transform duration-300 group-hover:rotate-12">🎄</span>
+                <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-warmWhite">
+                    Новый Год <span class="text-champagne">Без Стресса</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-warmWhite/80">
+                <a href="#menu-builder" class="hover:text-champagne transition-colors">Конструктор меню</a>
+                <a href="#shopping-list" class="hover:text-champagne transition-colors">Чек-лист покупок</a>
+                <a href="#timeline" class="hover:text-champagne transition-colors">Тайм-менеджмент</a>
+                <a href="#decor" class="hover:text-champagne transition-colors">Сервировка</a>
+            </nav>
+
+            <a href="#shopping-list" class="relative inline-flex items-center gap-2 bg-champagne hover:bg-champagneLight text-emeraldDeep font-semibold text-xs sm:text-sm px-4 py-2 rounded-full transition-all shadow-lg shadow-champagne/10">
+                <span>Моё меню</span>
+                <span id="nav-badge" class="bg-rubyAccent text-warmWhite text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. HERO-БЛОК -->
+    <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 hero-glow overflow-hidden">
+        <!-- Декоративные элементы -->
+        <div class="absolute top-10 left-10 w-64 h-64 bg-champagne/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-rubyAccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldLight border border-champagne/30 text-champagne text-xs sm:text-sm font-medium mb-6">
+                <span>🥂</span>
+                <span>Праздничный гайд • Никакой многочасовой готовки</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-warmWhite leading-tight mb-6">
+                Новогодний стол за <span class="text-champagne italic">30 минут:</span><br class="hidden sm:block"> Праздник без хлопот и усталости
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-warmWhite/80 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Готовые меню, ленивые ресторанные рецепты, тайм-менеджмент на кухне и умный список покупок, который соберется сам.
+            </p>
+
+            <!-- Интерактивный селектор времени -->
+            <div class="bg-emeraldLight/80 backdrop-blur-sm border border-champagne/25 p-5 sm:p-6 rounded-3xl max-w-3xl mx-auto shadow-2xl">
+                <p class="text-xs sm:text-sm uppercase tracking-widest text-champagne font-semibold mb-4">
+                    Выберите ваш сценарий подготовки:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="time-selector">
+                    <button data-filter="15min" class="time-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl border border-champagne/30 bg-emeraldDeep/60 hover:border-champagne transition-all text-left">
+                        <span class="text-xl mb-1">⚡</span>
+                        <span class="font-semibold text-sm sm:text-base text-warmWhite group-hover:text-champagne">У меня есть 15 минут</span>
+                        <span class="text-xs text-warmWhite/60 mt-0.5">Сборка без плиты</span>
+                    </button>
+
+                    <button data-filter="30min" class="time-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl border border-champagne/30 bg-emeraldDeep/60 hover:border-champagne transition-all text-left">
+                        <span class="text-xl mb-1">⏱️</span>
+                        <span class="font-semibold text-sm sm:text-base text-warmWhite group-hover:text-champagne">У меня есть 30 минут</span>
+                        <span class="text-xs text-warmWhite/60 mt-0.5">Быстро и эффектно</span>
+                    </button>
+
+                    <button data-filter="nocook" class="time-btn group flex flex-col items-center justify-center p-3.5 rounded-2xl border border-champagne/30 bg-emeraldDeep/60 hover:border-champagne transition-all text-left">
+                        <span class="text-xl mb-1">🪄</span>
+                        <span class="font-semibold text-sm sm:text-base text-warmWhite group-hover:text-champagne">Не умею готовить</span>
+                        <span class="text-xs text-warmWhite/60 mt-0.5">100% защита от провала</span>
+                    </button>
+                </div>
+
+                <!-- Плашка активного фильтра -->
+                <div id="active-filter-banner" class="hidden mt-4 pt-3 border-t border-champagne/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="text-champagneLight" id="filter-description">Показаны блюда под выбранный темп</span>
+                    <button id="reset-filter-btn" class="text-warmWhite/70 hover:text-warmWhite underline">
+                        Показать все блюда
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНЫЙ КОНСТРУКТОР МЕНЮ -->
+    <section id="menu-builder" class="py-16 sm:py-24 bg-emeraldLight/30 border-y border-champagne/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-champagne text-xs sm:text-sm font-semibold uppercase tracking-wider">Шаг 1 • Соберите идеальный стол</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-warmWhite mt-1">Конструктор Новогоднего Меню</h2>
+                </div>
+                <p class="text-warmWhite/70 text-sm max-w-md">
+                    Отмечайте понравившиеся блюда — их ингредиенты автоматически объединятся в ваш персональный чек-лист покупок ниже.
+                </p>
+            </div>
+
+            <!-- Вкладки категорий (Tabs) -->
+            <div class="flex overflow-x-auto no-scrollbar gap-2 sm:gap-3 pb-4 mb-8" id="category-tabs">
+                <button data-category="all" class="tab-btn active whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-champagne text-emeraldDeep shadow-md">
+                    ✨ Все блюда
+                </button>
+                <button data-category="snacks" class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-emeraldDeep/80 text-warmWhite border border-champagne/25 hover:border-champagne">
+                    🍢 Быстрые закуски
+                </button>
+                <button data-category="salads" class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-emeraldDeep/80 text-warmWhite border border-champagne/25 hover:border-champagne">
+                    🥗 Легкие салаты
+                </button>
+                <button data-category="hot" class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-emeraldDeep/80 text-warmWhite border border-champagne/25 hover:border-champagne">
+                    🔥 Горячее за 20 мин
+                </button>
+                <button data-category="desserts" class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-emeraldDeep/80 text-warmWhite border border-champagne/25 hover:border-champagne">
+                    🍰 Десерты без выпечки
+                </button>
+                <button data-category="drinks" class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-emeraldDeep/80 text-warmWhite border border-champagne/25 hover:border-champagne">
+                    🍷 Напитки
+                </button>
+            </div>
+
+            <!-- Сетка карточек рецептов -->
+            <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Карточки генерируются через JS -->
+            </div>
+
+            <!-- Сообщение, если по фильтру ничего не найдено -->
+            <div id="empty-recipes" class="hidden text-center py-12 bg-emeraldDeep/50 rounded-3xl border border-champagne/20">
+                <p class="text-xl font-serif text-champagne mb-2">В этой категории нет блюд под выбранный фильтр</p>
+                <p class="text-sm text-warmWhite/70 mb-4">Попробуйте выбрать вкладку «Все блюда» или сбросить фильтр времени.</p>
+                <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-champagne text-emeraldDeep font-semibold rounded-full text-sm hover:bg-champagneLight transition">
+                    Сбросить все фильтры
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. УМНЫЙ ЧЕК-ЛИСТ ПОКУПОК -->
+    <section id="shopping-list" class="py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-warmWhite text-emeraldDeep rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-champagne/40 relative overflow-hidden">
+                <!-- Декоративная полоса сверху -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-champagne via-rubyAccent to-champagne"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-emeraldDeep/10">
+                    <div>
+                        <span class="text-rubyAccent text-xs font-bold uppercase tracking-wider">Шаг 2 • В магазин без лишних трат</span>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emeraldDeep mt-1">Умный чек-лист покупок</h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="copy-list-btn" class="inline-flex items-center gap-2 bg-emeraldDeep hover:bg-emeraldLight text-warmWhite text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-95">
+                            <span>📋</span>
+                            <span>Скопировать список</span>
+                        </button>
+                        <button id="clear-menu-btn" class="inline-flex items-center gap-1.5 bg-rubyAccent/10 hover:bg-rubyAccent hover:text-warmWhite text-rubyAccent text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition-all">
+                            <span>Очистить</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Выбранные блюда (теги) -->
+                <div class="py-5 border-b border-emeraldDeep/10">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep/60 mb-3">
+                        Выбранные блюда в вашем меню (<span id="selected-count">0</span>):
+                    </p>
+                    <div id="selected-dishes-tags" class="flex flex-wrap gap-2">
+                        <!-- Теги выбранных блюд -->
+                    </div>
+                </div>
+
+                <!-- Список продуктов -->
+                <div class="pt-6">
+                    <div id="checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Ингредиенты генерируются через JS -->
+                    </div>
+
+                    <!-- Пустое состояние чек-листа -->
+                    <div id="empty-checklist" class="text-center py-10">
+                        <div class="text-4xl mb-3">🛒</div>
+                        <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-1">Ваш список покупок пока пуст</h3>
+                        <p class="text-sm text-emeraldDeep/70 max-w-md mx-auto mb-5">
+                            Нажмите «+ Добавить в мое меню» на любых понравившихся блюдах выше, и мы мгновенно соберем единый список продуктов.
+                        </p>
+                        <a href="#menu-builder" class="inline-block bg-champagne hover:bg-champagneLight text-emeraldDeep font-semibold text-sm px-6 py-3 rounded-full transition">
+                            Выбрать блюда в меню ↑
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. БЛОК ЛАЙФХАКОВ И ТАЙМ-МЕНЕДЖМЕНТА -->
+    <section id="timeline" class="py-16 sm:py-24 bg-emeraldLight/30 border-y border-champagne/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-champagne text-xs sm:text-sm font-semibold uppercase tracking-wider">Шаг 3 • Секрет спокойствия</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-warmWhite mt-1 mb-4">Тайм-менеджмент на кухне</h2>
+                <p class="text-warmWhite/75 text-sm sm:text-base">
+                    Главное правило праздника: 31 декабря вы должны отдыхать и наряжаться, а не стоять у плиты с ножом. Разделите задачи на 3 микро-этапа.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Этап 1 -->
+                <div class="bg-warmWhite text-emeraldDeep rounded-3xl p-7 shadow-xl relative flex flex-col justify-between border-t-4 border-champagne">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-emeraldDeep text-champagne text-xs font-bold uppercase tracking-wider">
+                                За 2 дня (29 декабря)
+                            </span>
+                            <span class="text-2xl">❄️</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Умные заготовки</h3>
+                        <ul class="space-y-3 text-sm text-emeraldDeep/85">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Закупите все продукты по чек-листу (включая напитки и баночную бакалею), чтобы 31-го не стоять в очередях.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Замаринуйте мясо или рыбу для горячего в зип-пакете — в холодильнике за 48 часов вкус станет ресторанным.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Соберите вафельный торт или трайфлы — им как раз нужно время пропитаться.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-emeraldDeep/10 text-xs font-medium text-emeraldDeep/60">
+                        ⏱️ Займет: 25 минут
+                    </div>
+                </div>
+
+                <!-- Этап 2 -->
+                <div class="bg-warmWhite text-emeraldDeep rounded-3xl p-7 shadow-xl relative flex flex-col justify-between border-t-4 border-rubyAccent">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-rubyAccent text-warmWhite text-xs font-bold uppercase tracking-wider">
+                                31 декабря • Утро
+                            </span>
+                            <span class="text-2xl">🔪</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Быстрая база</h3>
+                        <ul class="space-y-3 text-sm text-emeraldDeep/85">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Подготовьте нарезки (сыр, сервелат, фрукты) и уберите на тарелках под пищевую пленку в холодильник.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Смешайте соусы и заправки в отдельных баночках (заправляйте салаты только перед подачей!).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Поставьте шампанское, лимонад и белое вино охлаждаться на нижнюю полку холодильника.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-emeraldDeep/10 text-xs font-medium text-emeraldDeep/60">
+                        ⏱️ Займет: 15 минут
+                    </div>
+                </div>
+
+                <!-- Этап 3 -->
+                <div class="bg-warmWhite text-emeraldDeep rounded-3xl p-7 shadow-xl relative flex flex-col justify-between border-t-4 border-champagne">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full bg-emeraldDeep text-champagne text-xs font-bold uppercase tracking-wider">
+                                За 1 час до гостей
+                            </span>
+                            <span class="text-2xl">🔥</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Правило «Запекай, а не жарь»</h3>
+                        <ul class="space-y-3 text-sm text-emeraldDeep/85">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Отправьте горячее в духовку в пергаменте или фольге. Пока оно запекается само, у вас свободные руки и чистая плита.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Наполните тарталетки и соберите канапе на шпажках за 10 минут.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-rubyAccent font-bold">•</span>
+                                <span>Зажгите свечи, включите новогодний плейлист и выдохните — вы готовы встречать праздник!</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-emeraldDeep/10 text-xs font-medium text-emeraldDeep/60">
+                        ⏱️ Займет: 15–20 минут
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. БЫСТРАЯ СЕРВИРОВКА И АТМОСФЕРА -->
+    <section id="decor" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-champagne text-xs sm:text-sm font-semibold uppercase tracking-wider">Шаг 4 • Эффект Pinterest за 5 минут</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-warmWhite mt-1">Быстрая сервировка и атмосфера</h2>
+                </div>
+                <p class="text-warmWhite/70 text-sm max-w-md">
+                    Даже самые простые бутерброды выглядят как подача из мишленовского ресторана, если правильно оформить стол.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Карточка декора 1 -->
+                <div class="bg-emeraldLight/70 border border-champagne/25 rounded-3xl p-6 hover:border-champagne transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-warmWhite text-emeraldDeep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        🍽️
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-warmWhite mb-2">Магия белой посуды</h3>
+                    <p class="text-sm text-warmWhite/75 leading-relaxed">
+                        Уберите пестрые тарелки. Однотонная белая или темно-зеленая посуда делает цвета еды (красную икру, мандарины, зелень) в два раза ярче и аппетитнее.
+                    </p>
+                </div>
+
+                <!-- Карточка декора 2 -->
+                <div class="bg-emeraldLight/70 border border-champagne/25 rounded-3xl p-6 hover:border-champagne transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-champagne text-emeraldDeep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        🕯️
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-warmWhite mb-2">Свечи в бокалах и банках</h3>
+                    <p class="text-sm text-warmWhite/75 leading-relaxed">
+                        Поставьте тонкие свечи в пустые стеклянные бутылки или насыпьте в прозрачные стаканы клюкву с водой и опустите туда плавающие свечи-таблетки.
+                    </p>
+                </div>
+
+                <!-- Карточка декора 3 -->
+                <div class="bg-emeraldLight/70 border border-champagne/25 rounded-3xl p-6 hover:border-champagne transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-rubyAccent text-warmWhite flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        🌲
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-warmWhite mb-2">Живая хвоя и шишки</h3>
+                    <p class="text-sm text-warmWhite/75 leading-relaxed">
+                        Разложите пару веточек нобилиса или ели прямо по центру стола вместо скатерти-дорожки. Добавьте мандарины и палочки корицы для невероятного аромата.
+                    </p>
+                </div>
+
+                <!-- Карточка декора 4 -->
+                <div class="bg-emeraldLight/70 border border-champagne/25 rounded-3xl p-6 hover:border-champagne transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-warmWhite text-emeraldDeep flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        ✨
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-warmWhite mb-2">Гирлянда «Роса»</h3>
+                    <p class="text-sm text-warmWhite/75 leading-relaxed">
+                        Тонкая проволочная гирлянда на батарейках, пущенная змейкой между блюдами, мгновенно создает уютное золотистое боке и праздничное настроение.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="border-t border-champagne/20 py-10 bg-emeraldDeep text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="font-serif text-xl text-champagne mb-2">С наступающим Новым Годом! 🥂</p>
+            <p class="text-xs sm:text-sm text-warmWhite/60">
+                Пусть праздник запомнится теплыми разговорами, а не усталостью на кухне.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГИКА -->
+    <script>
+        // База данных рецептов с тегами сложности/времени и структурированными ингредиентами
+        const RECIPES = [
+            // --- БЫСТРЫЕ ЗАКУСКИ ---
+            {
+                id: 'canape-shrimp',
+                category: 'snacks',
+                categoryLabel: 'Быстрая закуска',
+                title: 'Канапе с креветками и ананасом',
+                time: 10,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🍤',
+                description: 'Эффектная тропическая закуска на шпажках: сладкий ананас, нежный творожный сыр и сочная креветка.',
+                ingredients: [
+                    'Королевские креветки варено-мороженые (300 г)',
+                    'Ананасы консервированные кольцами (1 банка)',
+                    'Сыр творожный сливочный (150 г)',
+                    'Багет французский (1 шт.)',
+                    'Шпажки для канапе (1 уп.)'
+                ]
+            },
+            {
+                id: 'lavash-salmon',
+                category: 'snacks',
+                categoryLabel: 'Быстрая закуска',
+                title: 'Рулетики из лаваша с лососем',
+                time: 12,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🍣',
+                description: 'Классика праздничного стола за 10 минут: тонкий лаваш, сливочный сыр, слабосоленая форель и свежий огурец.',
+                ingredients: [
+                    'Лаваш тонкий армянский (1 уп.)',
+                    'Лосось или форель слабосоленая (200 г)',
+                    'Сыр творожный сливочный (200 г)',
+                    'Огурец свежий (1 шт.)',
+                    'Укроп свежий (1 пучок)'
+                ]
+            },
+            {
+                id: 'tartlets-caviar',
+                category: 'snacks',
+                categoryLabel: 'Быстрая закуска',
+                title: 'Тарталетки с красной икрой',
+                time: 5,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🥄',
+                description: 'Хрустящие песочные корзиночки со взбитым творожным сыром и красной икрой — собираются за 5 минут до боя курантов.',
+                ingredients: [
+                    'Тарталетки песочные мини (15 шт.)',
+                    'Икра красная лососевая (1 банка)',
+                    'Сыр творожный сливочный (150 г)',
+                    'Масло сливочное (50 г)'
+                ]
+            },
+            {
+                id: 'cheese-board',
+                category: 'snacks',
+                categoryLabel: 'Быстрая закуска',
+                title: 'Премиум сырная тарелка',
+                time: 8,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🧀',
+                description: 'Три вида сыра, виноград, грецкие орехи и мед. Выглядит как сет из винного бара и не требует готовки.',
+                ingredients: [
+                    'Сыр Бри или Камамбер (150 г)',
+                    'Сыр Дорблю с голубой плесенью (100 г)',
+                    'Сыр Пармезан или выдержанный твердый (150 г)',
+                    'Виноград без косточек (300 г)',
+                    'Грецкие орехи (100 г)',
+                    'Мед цветочный (50 г)'
+                ]
+            },
+
+            // --- ЛЕГКИЕ САЛАТЫ ---
+            {
+                id: 'salad-mandarin-feta',
+                category: 'salads',
+                categoryLabel: 'Легкий салат',
+                title: 'Салат с мандаринами, хурмой и фетой',
+                time: 12,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🍊',
+                description: 'Яркий зимний микс со сладкой хурмой, сочными мандаринами, солоноватой фетой и хрустящей рукколой.',
+                ingredients: [
+                    'Руккола или микс салата (1 уп.)',
+                    'Мандарины сладкие (4 шт.)',
+                    'Хурма королек без терпкости (2 шт.)',
+                    'Сыр Фета или Брынза (150 г)',
+                    'Оливковое масло (3 ст. л.)',
+                    'Кедровые орешки или тыквенные семечки (30 г)'
+                ]
+            },
+            {
+                id: 'salad-solomka',
+                category: 'salads',
+                categoryLabel: 'Легкий салат',
+                title: 'Салат «Соломка» с сервелатом',
+                time: 15,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🥗',
+                description: 'Сытный салат без варки овощей: все ингредиенты просто нарезаются тонкой соломкой и заправляются.',
+                ingredients: [
+                    'Сервелат или сырокопченая колбаса (200 г)',
+                    'Огурец свежий (2 шт.)',
+                    'Сыр твердый (150 г)',
+                    'Кукуруза консервированная (1 банка)',
+                    'Майонез или сметана с горчицей (3 ст. л.)'
+                ]
+            },
+            {
+                id: 'salad-crab-caviar',
+                category: 'salads',
+                categoryLabel: 'Легкий салат',
+                title: 'Нежный крабовый салат с икрой',
+                time: 15,
+                tags: ['15min', '30min'],
+                emoji: '🦀',
+                description: 'Обновленная версия любимого салата без риса: сочные крабовые палочки, авокадо, огурец и акцент красной икры.',
+                ingredients: [
+                    'Крабовые палочки премиум (250 г)',
+                    'Авокадо спелое (1 шт.)',
+                    'Огурец свежий (2 шт.)',
+                    'Икра красная для украшения (2 ст. л.)',
+                    'Майонез легкий (2 ст. л.)'
+                ]
+            },
+
+            // --- ГОРЯЧЕЕ ЗА 20 МИНУТ ---
+            {
+                id: 'hot-chicken-pesto',
+                category: 'hot',
+                categoryLabel: 'Горячее за 20 мин',
+                title: 'Куриное филе с соусом песто и моцареллой',
+                time: 20,
+                tags: ['30min'],
+                emoji: '🍗',
+                description: 'Сочная куриная грудка под шапкой из ароматного зеленого песто, томатов черри и тягучей моцареллы.',
+                ingredients: [
+                    'Филе куриной грудки (600 г)',
+                    'Соус Песто зеленый (1 баночка)',
+                    'Сыр Моцарелла для пиццы (150 г)',
+                    'Томаты черри (150 г)',
+                    'Оливковое масло (1 ст. л.)'
+                ]
+            },
+            {
+                id: 'hot-turkey-plums',
+                category: 'hot',
+                categoryLabel: 'Горячее за 20 мин',
+                title: 'Индейка со сливами в медовой глазури',
+                time: 25,
+                tags: ['30min'],
+                emoji: '🍖',
+                description: 'Нежные медальоны индейки, запеченные с дольками слив, розмарином и бальзамическим соусом.',
+                ingredients: [
+                    'Филе бедра или грудки индейки (600 г)',
+                    'Сливы свежие или замороженные (250 г)',
+                    'Мед цветочный (2 ст. л.)',
+                    'Соевый соус (2 ст. л.)',
+                    'Розмарин свежий (2 веточки)'
+                ]
+            },
+            {
+                id: 'hot-salmon-cheese',
+                category: 'hot',
+                categoryLabel: 'Горячее за 20 мин',
+                title: 'Лосось под сливочно-сырной корочкой',
+                time: 20,
+                tags: ['30min', 'nocook'],
+                emoji: '🐟',
+                description: 'Беспроигрышное ресторанное блюдо: стейки форели или семги запекаются в духовке всего 15 минут.',
+                ingredients: [
+                    'Стейки лосося или форели (2–4 шт.)',
+                    'Сыр Пармезан тертый (100 г)',
+                    'Сливки 20% или сметана (100 мл)',
+                    'Лимон свежий (1 шт.)',
+                    'Укроп свежий (1 пучок)'
+                ]
+            },
+
+            // --- ДЕСЕРТЫ БЕЗ ВЫПЕЧКИ ---
+            {
+                id: 'dessert-waffle-cake',
+                category: 'desserts',
+                categoryLabel: 'Десерт без выпечки',
+                title: 'Вафельный торт с вареной сгущенкой и орехами',
+                time: 10,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🧇',
+                description: 'Вкус детства за 10 минут: хрустящие коржи, крем из вареной сгущенки со сливочным маслом и жареный фундук.',
+                ingredients: [
+                    'Вафельные коржи готовые (1 уп.)',
+                    'Сгущенка вареная (1 банка)',
+                    'Масло сливочное (100 г)',
+                    'Фундук или грецкие орехи (100 г)'
+                ]
+            },
+            {
+                id: 'dessert-trifle',
+                category: 'desserts',
+                categoryLabel: 'Десерт без выпечки',
+                title: 'Трайфл в стакане с хурмой и маскарпоне',
+                time: 12,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🍨',
+                description: 'Порционный десерт в красивых бокалах: крошка шоколадного печенья, воздушный крем и сладкая хурма.',
+                ingredients: [
+                    'Сыр Маскарпоне (250 г)',
+                    'Сливки для взбивания 33% (150 мл)',
+                    'Печенье шоколадное или Савоярди (150 г)',
+                    'Хурма спелая (2 шт.)',
+                    'Сахарная пудра (2 ст. л.)'
+                ]
+            },
+            {
+                id: 'dessert-bun-tree',
+                category: 'desserts',
+                categoryLabel: 'Десерт без выпечки',
+                title: 'Сладкая «Ёлка» из профитролей',
+                time: 10,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🎄',
+                description: 'Пирамида из готовых мини-эклеров или профитролей, политая растопленным шоколадом и украшенная ягодами.',
+                ingredients: [
+                    'Профитроли или мини-эклеры готовые (400 г)',
+                    'Шоколад темный или молочный (1 плитка)',
+                    'Сахарная пудра для «снега» (1 ст. л.)',
+                    'Клубника или голубика для украшения (100 г)'
+                ]
+            },
+
+            // --- НАПИТКИ ---
+            {
+                id: 'drink-mulled-wine',
+                category: 'drinks',
+                categoryLabel: 'Напиток',
+                title: 'Пряный домашний глинтвейн',
+                time: 15,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🍷',
+                description: 'Ароматный согревающий напиток с апельсином, корицей, бадьяном и медом (можно сделать на вишневом соке).',
+                ingredients: [
+                    'Красное сухое вино или вишневый сок (1 л)',
+                    'Апельсин свежий (1 шт.)',
+                    'Яблоко красное (1 шт.)',
+                    'Набор специй для глинтвейна (1 уп.)',
+                    'Мед цветочный (2 ст. л.)'
+                ]
+            },
+            {
+                id: 'drink-cocoa',
+                category: 'drinks',
+                categoryLabel: 'Напиток',
+                title: 'Рождественское какао с маршмеллоу',
+                time: 10,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '☕',
+                description: 'Густой горячий шоколад на молоке с нежными зефирками, которые тают на глазах.',
+                ingredients: [
+                    'Молоко 3.2% (1 л)',
+                    'Какао-порошок натуральный (4 ст. л.)',
+                    'Шоколад молочный (50 г)',
+                    'Маршмеллоу мини для напитков (1 уп.)'
+                ]
+            },
+            {
+                id: 'drink-lemonade',
+                category: 'drinks',
+                categoryLabel: 'Напиток',
+                title: 'Игристый мандариново-розмариновый лимонад',
+                time: 7,
+                tags: ['15min', '30min', 'nocook'],
+                emoji: '🥂',
+                description: 'Освежающий безалкогольный коктейль со вкусом Нового года в красивом графине.',
+                ingredients: [
+                    'Мандарины сочные (5 шт.)',
+                    'Газированная вода или тоник (1.5 л)',
+                    'Розмарин свежий (3 веточки)',
+                    'Клюква свежая или замороженная (50 г)',
+                    'Лед в кубиках (1 пакет)'
+                ]
+            }
+        ];
+
+        // Состояние приложения
+        let state = {
+            selectedRecipeIds: [],
+            checkedIngredients: {}, // { "Ингредиент": true/false }
+            activeCategory: 'all',
+            activeTimeFilter: null // null | '15min' | '30min' | 'nocook'
+        };
+
+        // Ключ для localStorage
+        const STORAGE_KEY = 'ny_menu_planner_v1';
+
+        // Загрузка сохраненного состояния
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.selectedRecipeIds = Array.isArray(parsed.selectedRecipeIds) ? parsed.selectedRecipeIds : [];
+                    state.checkedIngredients = parsed.checkedIngredients || {};
+                }
+            } catch (e) {
+                console.warn('Не удалось загрузить данные из localStorage:', e);
+            }
+        }
+
+        // Сохранение состояния в localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    selectedRecipeIds: state.selectedRecipeIds,
+                    checkedIngredients: state.checkedIngredients
+                }));
+            } catch (e) {
+                console.warn('Не удалось сохранить данные в localStorage:', e);
+            }
+        }
+
+        // Показ аккуратного уведомления (вместо alert)
+        let toastTimeout;
+        function showToast(message, icon = '✨') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.textContent = icon;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Рендер карточек рецептов
+        function renderRecipes() {
+            const grid = document.getElementById('recipes-grid');
+            const emptyState = document.getElementById('empty-recipes');
+
+            // Фильтрация
+            const filtered = RECIPES.filter(recipe => {
+                const matchesCategory = state.activeCategory === 'all' || recipe.category === state.activeCategory;
+                const matchesTime = !state.activeTimeFilter || recipe.tags.includes(state.activeTimeFilter);
+                return matchesCategory && matchesTime;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(recipe => {
+                const isSelected = state.selectedRecipeIds.includes(recipe.id);
+                return `
+                    <article class="animate-card bg-warmWhite text-emeraldDeep rounded-3xl p-6 shadow-xl flex flex-col justify-between border-2 transition-all duration-300 ${isSelected ? 'border-champagne ring-4 ring-champagne/20' : 'border-transparent hover:border-champagne/50'}">
+                        <div>
+                            <!-- Шапка карточки -->
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep">
+                                    ${recipe.categoryLabel}
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-champagne/20 text-emeraldDeep">
+                                    ⏱️ ${recipe.time} мин
+                                </span>
+                            </div>
+
+                            <!-- Заголовок и иконка -->
+                            <div class="flex items-start gap-3 mb-3">
+                                <span class="text-3xl select-none">${recipe.emoji}</span>
+                                <h3 class="font-serif text-xl font-bold leading-snug text-emeraldDeep">
+                                    ${recipe.title}
+                                </h3>
+                            </div>
+
+                            <p class="text-sm text-emeraldDeep/75 mb-5 leading-relaxed">
+                                ${recipe.description}
+                            </p>
+
+                            <!-- Список ингредиентов -->
+                            <div class="bg-emeraldDeep/5 rounded-2xl p-4 mb-6">
+                                <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep/60 mb-2">
+                                    Что понадобится:
+                                </p>
+                                <ul class="space-y-1.5 text-xs sm:text-sm text-emeraldDeep/90">
+                                    ${recipe.ingredients.map(ing => `
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-champagne font-bold">•</span>
+                                            <span>${ing}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Кнопка добавления в меню -->
+                        <button 
+                            onclick="toggleRecipe('${recipe.id}')"
+                            class="w-full py-3.5 px-5 rounded-2xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md active:scale-98 ${
+                                isSelected 
+                                ? 'bg-emeraldDeep text-champagne hover:bg-emeraldLight' 
+                                : 'bg-rubyAccent hover:bg-rubyHover text-warmWhite'
+                            }">
+                            ${isSelected 
+                                ? '<span>✓ В моём меню (Убрать)</span>' 
+                                : '<span>+ Добавить в моё меню</span>'
+                            }
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Добавление / удаление блюда из меню
+        function toggleRecipe(recipeId) {
+            const recipe = RECIPES.find(r => r.id === recipeId);
+            if (!recipe) return;
+
+            const index = state.selectedRecipeIds.indexOf(recipeId);
+            if (index === -1) {
+                state.selectedRecipeIds.push(recipeId);
+                showToast(`«${recipe.title}» добавлено в меню!`, '🥂');
+            } else {
+                state.selectedRecipeIds.splice(index, 1);
+                showToast(`«${recipe.title}» убрано из меню`, '🗑️');
+            }
+
+            saveState();
+            renderRecipes();
+            renderShoppingList();
+        }
+
+        // Рендер умного чек-листа покупок
+        function renderShoppingList() {
+            const tagsContainer = document.getElementById('selected-dishes-tags');
+            const checklistContainer = document.getElementById('checklist-container');
+            const emptyChecklist = document.getElementById('empty-checklist');
+            const selectedCountEl = document.getElementById('selected-count');
+            const navBadge = document.getElementById('nav-badge');
+
+            const selectedRecipes = RECIPES.filter(r => state.selectedRecipeIds.includes(r.id));
+
+            // Обновляем счетчики
+            selectedCountEl.textContent = selectedRecipes.length;
+            navBadge.textContent = selectedRecipes.length;
+
+            if (selectedRecipes.length === 0) {
+                tagsContainer.innerHTML = '<span class="text-xs text-emeraldDeep/50 italic">Пока ничего не выбрано</span>';
+                checklistContainer.innerHTML = '';
+                emptyChecklist.classList.remove('hidden');
+                return;
+            }
+
+            emptyChecklist.classList.add('hidden');
+
+            // Рендер тегов выбранных блюд
+            tagsContainer.innerHTML = selectedRecipes.map(r => `
+                <span class="inline-flex items-center gap-1.5 bg-emeraldDeep text-warmWhite text-xs font-medium px-3 py-1.5 rounded-full">
+                    <span>${r.emoji} ${r.title}</span>
+                    <button onclick="toggleRecipe('${r.id}')" class="hover:text-champagne ml-1 font-bold" title="Удалить блюдо">✕</button>
+                </span>
+            `).join('');
+
+            // Агрегация уникальных ингредиентов с подсчетом повторений (если один продукт нужен для 2+ блюд)
+            const ingredientMap = new Map();
+            selectedRecipes.forEach(recipe => {
+                recipe.ingredients.forEach(ing => {
+                    const currentCount = ingredientMap.get(ing) || 0;
+                    ingredientMap.set(ing, currentCount + 1);
+                });
+            });
+
+            // Сортируем: сначала некупленные, затем купленные
+            const items = Array.from(ingredientMap.entries()).sort((a, b) => {
+                const checkedA = !!state.checkedIngredients[a[0]];
+                const checkedB = !!state.checkedIngredients[b[0]];
+                return checkedA - checkedB;
+            });
+
+            checklistContainer.innerHTML = items.map(([ingredient, count]) => {
+                const isChecked = !!state.checkedIngredients[ingredient];
+                const safeKey = ingredient.replace(/"/g, '&quot;');
+                return `
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
+                        isChecked 
+                        ? 'bg-emeraldDeep/5 border-transparent' 
+                        : 'bg-white border-emeraldDeep/15 hover:border-champagne shadow-sm'
+                    }">
+                        <div class="flex items-center gap-3">
+                            <input 
+                                type="checkbox" 
+                                class="custom-checkbox w-5 h-5 rounded accent-emeraldDeep cursor-pointer"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="toggleIngredient('${safeKey}')"
+                            >
+                            <span class="text-sm font-medium text-emeraldDeep transition-opacity">
+                                ${ingredient}
+                            </span>
+                        </div>
+                        ${count > 1 ? `
+                            <span class="shrink-0 text-xs font-bold bg-champagne/30 text-emeraldDeep px-2 py-0.5 rounded-md" title="Нужно для ${count} блюд">
+                                ×${count} блюда
+                            </span>
+                        ` : ''}
+                    </label>
+                `;
+            }).join('');
+        }
+
+        // Отметка ингредиента купленным
+        function toggleIngredient(ingredient) {
+            state.checkedIngredients[ingredient] = !state.checkedIngredients[ingredient];
+            saveState();
+            renderShoppingList();
+        }
+
+        // Копирование списка в буфер обмена
+        function copyShoppingList() {
+            const selectedRecipes = RECIPES.filter(r => state.selectedRecipeIds.includes(r.id));
+            if (selectedRecipes.length === 0) {
+                showToast('Сначала добавьте хотя бы одно блюдо в меню!', '🛒');
+                return;
+            }
+
+            const ingredientMap = new Map();
+            selectedRecipes.forEach(recipe => {
+                recipe.ingredients.forEach(ing => {
+                    ingredientMap.set(ing, (ingredientMap.get(ing) || 0) + 1);
+                });
+            });
+
+            let text = '🎄 НОВОГОДНЕЕ МЕНЮ:\n';
+            selectedRecipes.forEach(r => {
+                text += `• ${r.title} (${r.time} мин)\n`;
+            });
+
+            text += '\n🛒 СПИСОК ПОКУПОК:\n';
+            ingredientMap.forEach((count, ing) => {
+                const status = state.checkedIngredients[ing] ? '✅' : '⬜';
+                const mult = count > 1 ? ` (для ${count} блюд)` : '';
+                text += `${status} ${ing}${mult}\n`;
+            });
+
+            // Надежное копирование с поддержкой iFrame и современных браузеров
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Список покупок скопирован в буфер обмена!', '📋');
+            } catch (err) {
+                showToast('Не удалось скопировать список', '⚠️');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Очистка всего меню
+        function clearMenu() {
+            if (state.selectedRecipeIds.length === 0) return;
+            state.selectedRecipeIds = [];
+            state.checkedIngredients = {};
+            saveState();
+            renderRecipes();
+            renderShoppingList();
+            showToast('Меню и список покупок очищены', '✨');
+        }
+
+        // Управление табами категорий
+        function setupCategoryTabs() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('active', 'bg-champagne', 'text-emeraldDeep', 'font-semibold', 'shadow-md');
+                        t.classList.add('bg-emeraldDeep/80', 'text-warmWhite', 'border', 'border-champagne/25');
+                    });
+
+                    tab.classList.add('active', 'bg-champagne', 'text-emeraldDeep', 'font-semibold', 'shadow-md');
+                    tab.classList.remove('bg-emeraldDeep/80', 'text-warmWhite', 'border', 'border-champagne/25');
+
+                    state.activeCategory = tab.dataset.category;
+                    renderRecipes();
+                });
+            });
+        }
+
+        // Управление фильтром времени в Hero-блоке
+        function setupTimeSelector() {
+            const buttons = document.querySelectorAll('.time-btn');
+            const banner = document.getElementById('active-filter-banner');
+            const desc = document.getElementById('filter-description');
+            const resetBtn = document.getElementById('reset-filter-btn');
+
+            const descriptions = {
+                '15min': '⚡ Режим «15 минут»: только экспресс-блюда и быстрая сборка',
+                '30min': '⏱️ Режим «30 минут»: оптимальные рецепты без стояния у плиты',
+                'nocook': '🪄 Режим «Не умею готовить»: блюда, которые невозможно испортить'
+            };
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+
+                    // Если кликнули по уже активному — снимаем фильтр
+                    if (state.activeTimeFilter === filter) {
+                        resetTimeFilter();
+                        return;
+                    }
+
+                    state.activeTimeFilter = filter;
+
+                    buttons.forEach(b => {
+                        b.classList.remove('border-champagne', 'bg-champagne/20', 'ring-2', 'ring-champagne');
+                        b.classList.add('border-champagne/30', 'bg-emeraldDeep/60');
+                    });
+
+                    btn.classList.remove('border-champagne/30', 'bg-emeraldDeep/60');
+                    btn.classList.add('border-champagne', 'bg-champagne/20', 'ring-2', 'ring-champagne');
+
+                    desc.textContent = descriptions[filter];
+                    banner.classList.remove('hidden');
+
+                    renderRecipes();
+
+                    // Плавный скролл к конструктору меню
+                    document.getElementById('menu-builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            resetBtn.addEventListener('click', resetTimeFilter);
+        }
+
+        function resetTimeFilter() {
+            state.activeTimeFilter = null;
+            const buttons = document.querySelectorAll('.time-btn');
+            buttons.forEach(b => {
+                b.classList.remove('border-champagne', 'bg-champagne/20', 'ring-2', 'ring-champagne');
+                b.classList.add('border-champagne/30', 'bg-emeraldDeep/60');
+            });
+            document.getElementById('active-filter-banner').classList.add('hidden');
+            renderRecipes();
+        }
+
+        function resetAllFilters() {
+            resetTimeFilter();
+            state.activeCategory = 'all';
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((t, idx) => {
+                if (idx === 0) {
+                    t.classList.add('active', 'bg-champagne', 'text-emeraldDeep', 'font-semibold', 'shadow-md');
+                    t.classList.remove('bg-emeraldDeep/80', 'text-warmWhite', 'border', 'border-champagne/25');
+                } else {
+                    t.classList.remove('active', 'bg-champagne', 'text-emeraldDeep', 'font-semibold', 'shadow-md');
+                    t.classList.add('bg-emeraldDeep/80', 'text-warmWhite', 'border', 'border-champagne/25');
+                }
+            });
+            renderRecipes();
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            setupCategoryTabs();
+            setupTimeSelector();
+            renderRecipes();
+            renderShoppingList();
+
+            document.getElementById('copy-list-btn').addEventListener('click', copyShoppingList);
+            document.getElementById('clear-menu-btn').addEventListener('click', clearMenu);
+        });
+    </script>
+</body>
+</html>
